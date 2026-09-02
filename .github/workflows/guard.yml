@@ -29,7 +29,10 @@ jobs:
           if [[ "$BEFORE" =~ ^0+$ ]]; then
             echo "initial push, skipping"; exit 0
           fi
-          CHANGED=$(git diff --name-only "$BEFORE" "$AFTER")
+          # quotePath=false обязателен: иначе git экранирует кириллицу
+          # в "\320\276..." с ведущей кавычкой, и легальный specs/описание.md
+          # не совпадёт с разрешающим шаблоном.
+          CHANGED=$(git -c core.quotePath=false diff --name-only "$BEFORE" "$AFTER")
           echo "changed files:"; echo "$CHANGED"
           VIOLATIONS=$(echo "$CHANGED" | grep -vE '^(specs/|skills/|CONTEXT\.md$)' || true)
           if [ -n "$VIOLATIONS" ]; then
@@ -42,11 +45,25 @@ jobs:
 
       - name: Revert forbidden push
         if: steps.check.outputs.violations != ''
+        env:
+          BEFORE: ${{ github.event.before }}
+          VIOLATIONS: ${{ steps.check.outputs.violations }}
         run: |
           git config user.name "guard-bot"
           git config user.email "guard-bot@users.noreply.github.com"
-          git revert --no-edit '${{ github.event.before }}'..'${{ github.event.after }}'
+          # Восстанавливаем только запрещённые пути в состояние до пуша.
+          # Не git revert: он ломается на мерж-коммитах и заодно откатывает
+          # разрешённые правки specs/, сделанные тем же коммитом.
+          while IFS= read -r path; do
+            [ -z "$path" ] && continue
+            if git cat-file -e "$BEFORE:$path" 2>/dev/null; then
+              git checkout "$BEFORE" -- "$path"
+            else
+              git rm -q --ignore-unmatch -- "$path"
+            fi
+          done <<< "$VIOLATIONS"
+          git commit -m "guard: откат правок вне specs/, skills/, CONTEXT.md"
           git push origin main
           echo "::error::Не-владелец изменил файлы вне specs/, skills/, CONTEXT.md — изменения откачены:"
-          echo '${{ steps.check.outputs.violations }}'
+          echo "$VIOLATIONS"
           exit 1
