@@ -1,0 +1,52 @@
+name: guard
+
+# CI-страж: не-владелец может пушить в main только markdown-правила
+# (specs/, skills/, CONTEXT.md). Всё остальное автоматически откатывается.
+# Нативные push rulesets с фильтром путей недоступны на бесплатном тарифе,
+# поэтому страж реализован как Action.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  md-only:
+    if: github.actor != github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect forbidden changes
+        id: check
+        run: |
+          BEFORE='${{ github.event.before }}'
+          AFTER='${{ github.event.after }}'
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            echo "initial push, skipping"; exit 0
+          fi
+          CHANGED=$(git diff --name-only "$BEFORE" "$AFTER")
+          echo "changed files:"; echo "$CHANGED"
+          VIOLATIONS=$(echo "$CHANGED" | grep -vE '^(specs/|skills/|CONTEXT\.md$)' || true)
+          if [ -n "$VIOLATIONS" ]; then
+            {
+              echo "violations<<EOF"
+              echo "$VIOLATIONS"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Revert forbidden push
+        if: steps.check.outputs.violations != ''
+        run: |
+          git config user.name "guard-bot"
+          git config user.email "guard-bot@users.noreply.github.com"
+          git revert --no-edit '${{ github.event.before }}'..'${{ github.event.after }}'
+          git push origin main
+          echo "::error::Не-владелец изменил файлы вне specs/, skills/, CONTEXT.md — изменения откачены:"
+          echo '${{ steps.check.outputs.violations }}'
+          exit 1
