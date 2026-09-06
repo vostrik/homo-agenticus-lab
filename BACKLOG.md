@@ -41,23 +41,23 @@
 - [ ] [practice-1][round-4][task-3] — DELETE /talks/:id: удаление доклада
 - [ ] [practice-1][round-4][task-4] — GET /schedule.csv: экспорт в CSV
 
-## [practice-2][round-1] — поток во время второй практики
+## Практика 2 — задачи-близнецы
 
-- [ ] [practice-2][round-1][task-1] — GET /talks: сортировка по названию (`sort=title`)
-- [ ] [practice-2][round-1][task-2] — GET /health: добавить `uptime` и счётчик
-- [ ] [practice-2][round-1][task-3] — GET /talks/:id/ics: экспорт в iCalendar
-- [ ] [practice-2][round-1][task-4] — Валидация `durationMinutes`: диапазон 5–120
+Здесь задач меньше, но каждая выполняется **дважды независимыми сеансами**.
+Сравнивается не «сделал или нет», а совпали ли два ответа на одну работу.
+Отметка о выполнении не ставится: задача переиспользуется в следующем раунде.
 
-## [practice-2][round-2]
+### [practice-2][task-A] и [task-B] — раунды 1 и 2
 
-- [ ] [practice-2][round-2][task-1] — Поле `tags: string[]` у доклада
-- [ ] [practice-2][round-2][task-2] — GET /talks: фильтр `?tag=`
-- [ ] [practice-2][round-2][task-3] — POST /talks/:id/favorite
-- [ ] [practice-2][round-2][task-4] — GET /favorites: избранные доклады
+- [ ] [practice-2][task-A] — GET /talks: сортировка по названию
+- [ ] [practice-2][task-B] — проверка длительности доклада: диапазон 5–120
 
-## [practice-2][round-3]
+Раунд 1 — до формата, раунд 2 — после. Обе задачи задевают спорные места:
+имя query-параметра, формат ошибки, обязательность тестов.
 
-- [ ] [practice-2][round-3][task-1] — GET /tracks/:name: трек и его доклады
-- [ ] [practice-2][round-3][task-2] — GET /schedule/next: ближайший доклад после `?at=`
-- [ ] [practice-2][round-3][task-3] — GET /talks: несколько треков через `?track=a,b`
-- [ ] [practice-2][round-3][task-4] — GET /speakers: сортировка по числу докладов
+### [practice-2][task-C] — раунд 3, проверка на новом материале
+
+- [ ] [practice-2][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
+
+Запускается после вброса `skills/deprecations.md`, которого команда не видела.
+Тоже дважды.
