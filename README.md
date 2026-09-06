@@ -21,6 +21,17 @@ npm run typecheck  # проверка типов
 | GET   | /health     | проверка живости    |
 | GET   | /talks      | список докладов     |
 | GET   | /talks/:id  | доклад по id        |
+| GET   | /schedule.csv | расписание в CSV  |
+
+### GET /schedule.csv
+
+Параметров нет. Ответ — `text/csv; charset=utf-8`: строка заголовков
+и по строке на доклад. Текстовые поля берутся в кавычки, кавычки внутри
+удваиваются по RFC 4180.
+
+```bash
+curl http://localhost:3000/schedule.csv
+```
 
 ## Как это работает
 
