@@ -2,49 +2,62 @@
 
 ## Правила работы с бэклогом
 
-- Задачи сгруппированы по раундам: `P1R1-*` — практика 1, раунд 1, и так далее.
-  Нумерация сквозная через весь практикум, поэтому номер задачи в заголовке
-  пул-реквеста сразу говорит, к какой практике и какому раунду он относится.
-- Внутри раунда задачи делятся между агентами по последней цифре:
-  **agent-1 берёт нечётные** (`P1R2-1`, `P1R2-3`), **agent-2 — чётные** (`P1R2-2`, `P1R2-4`).
+- Идентификатор задачи читается целиком: `[practice-1][round-2][task-3]` —
+  практика, раунд, задача. Он же становится началом заголовка пул-реквеста,
+  поэтому в списке сразу видно, к какой практике и раунду относится работа.
+- Внутри раунда задачи делятся между агентами по номеру задачи:
+  **agent-1 берёт нечётные** (`task-1`, `task-3`), **agent-2 — чётные**
+  (`task-2`, `task-4`).
 - Один раунд — четыре задачи, по две на агента. Задачи следующего раунда
   берутся только по команде ведущего.
 - Отметка `[x] (agent-N)` ставится в ветке своего PR, не в main.
   Агенты никогда не пушат в main напрямую.
 
-## practice-1-round-1 — без правил
+## [practice-1][round-1] — без правил
 
-- [ ] P1R1-1 — GET /talks: фильтр по треку через query-параметр `track`
-- [ ] P1R1-2 — GET /talks: фильтр по спикеру через query-параметр `speaker`
-- [ ] P1R1-3 — GET /talks: сортировка по времени слота (`sort=slot`)
-- [ ] P1R1-4 — GET /talks: поиск по подстроке названия (`q=`)
+- [ ] [practice-1][round-1][task-1] — GET /talks: фильтр по треку (`track`)
+- [ ] [practice-1][round-1][task-2] — GET /talks: фильтр по спикеру (`speaker`)
+- [ ] [practice-1][round-1][task-3] — GET /talks: сортировка по слоту (`sort=slot`)
+- [ ] [practice-1][round-1][task-4] — GET /talks: поиск по названию (`q=`)
 
-## practice-1-round-2
+## [practice-1][round-2]
 
-- [ ] P1R2-1 — GET /talks: пагинация `limit` и `offset`
-- [ ] P1R2-2 — GET /speakers: список уникальных спикеров
-- [ ] P1R2-3 — GET /tracks: треки с количеством докладов в каждом
-- [ ] P1R2-4 — GET /talks/:id/related: другие доклады того же трека
+- [ ] [practice-1][round-2][task-1] — GET /talks: пагинация `limit` и `offset`
+- [ ] [practice-1][round-2][task-2] — GET /speakers: список уникальных спикеров
+- [ ] [practice-1][round-2][task-3] — GET /tracks: треки с числом докладов
+- [ ] [practice-1][round-2][task-4] — GET /talks/:id/related: доклады того же трека
 
-## practice-1-round-3
+## [practice-1][round-3]
 
-- [ ] P1R3-1 — GET /schedule: доклады, сгруппированные по трекам
-- [ ] P1R3-2 — GET /schedule/now: идущие доклады на момент `?at=` (ISO)
-- [ ] P1R3-3 — GET /stats: число докладов, суммарная и средняя длительность
-- [ ] P1R3-4 — GET /speakers/:name/talks: доклады спикера
+- [ ] [practice-1][round-3][task-1] — GET /schedule: расписание по трекам
+- [ ] [practice-1][round-3][task-2] — GET /schedule/now: идущие доклады на `?at=`
+- [ ] [practice-1][round-3][task-3] — GET /stats: число докладов и длительности
+- [ ] [practice-1][round-3][task-4] — GET /speakers/:name/talks: доклады спикера
 
-## practice-1-round-4
+## [practice-1][round-4]
 
-- [ ] P1R4-1 — POST /talks: создание доклада с валидацией обязательных полей
-- [ ] P1R4-2 — PUT /talks/:id: обновление доклада
-- [ ] P1R4-3 — DELETE /talks/:id: удаление доклада
-- [ ] P1R4-4 — GET /schedule.csv: экспорт расписания в CSV
+- [ ] [practice-1][round-4][task-1] — POST /talks: создание с валидацией
+- [ ] [practice-1][round-4][task-2] — PUT /talks/:id: обновление доклада
+- [ ] [practice-1][round-4][task-3] — DELETE /talks/:id: удаление доклада
+- [ ] [practice-1][round-4][task-4] — GET /schedule.csv: экспорт в CSV
 
-## Запас
+## [practice-2][round-1] — поток во время второй практики
 
-- [ ] X-1 — GET /talks: сортировка по названию (`sort=title`)
-- [ ] X-2 — GET /talks/:id/ics: экспорт доклада в формат iCalendar
-- [ ] X-3 — Поле `tags: string[]` у доклада и фильтр `?tag=`
-- [ ] X-4 — GET /health: добавить `uptime` и количество докладов
-- [ ] X-5 — Валидация: `durationMinutes` в диапазоне 5–120
-- [ ] X-6 — POST /talks/:id/favorite и GET /favorites
+- [ ] [practice-2][round-1][task-1] — GET /talks: сортировка по названию (`sort=title`)
+- [ ] [practice-2][round-1][task-2] — GET /health: добавить `uptime` и счётчик
+- [ ] [practice-2][round-1][task-3] — GET /talks/:id/ics: экспорт в iCalendar
+- [ ] [practice-2][round-1][task-4] — Валидация `durationMinutes`: диапазон 5–120
+
+## [practice-2][round-2]
+
+- [ ] [practice-2][round-2][task-1] — Поле `tags: string[]` у доклада
+- [ ] [practice-2][round-2][task-2] — GET /talks: фильтр `?tag=`
+- [ ] [practice-2][round-2][task-3] — POST /talks/:id/favorite
+- [ ] [practice-2][round-2][task-4] — GET /favorites: избранные доклады
+
+## [practice-2][round-3]
+
+- [ ] [practice-2][round-3][task-1] — GET /tracks/:name: трек и его доклады
+- [ ] [practice-2][round-3][task-2] — GET /schedule/next: ближайший доклад после `?at=`
+- [ ] [practice-2][round-3][task-3] — GET /talks: несколько треков через `?track=a,b`
+- [ ] [practice-2][round-3][task-4] — GET /speakers: сортировка по числу докладов
