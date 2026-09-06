@@ -4,7 +4,13 @@ import { talks } from './data/talks.js';
 export function buildApp() {
   const app = Fastify();
 
-  app.get('/health', async () => ({ status: 'ok' }));
+  const startedAt = Date.now();
+
+  app.get('/health', async () => ({
+    status: 'ok',
+    uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000),
+    talks: talks.length,
+  }));
 
   app.get('/talks', async () => talks);
 

@@ -44,7 +44,7 @@
 ## [practice-2][round-1] — поток во время второй практики
 
 - [ ] [practice-2][round-1][task-1] — GET /talks: сортировка по названию (`sort=title`)
-- [ ] [practice-2][round-1][task-2] — GET /health: добавить `uptime` и счётчик
+- [x] (agent-2) [practice-2][round-1][task-2] — GET /health: добавить `uptime` и счётчик
 - [ ] [practice-2][round-1][task-3] — GET /talks/:id/ics: экспорт в iCalendar
 - [ ] [practice-2][round-1][task-4] — Валидация `durationMinutes`: диапазон 5–120
 
