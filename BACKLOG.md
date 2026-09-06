@@ -15,7 +15,7 @@
 - [ ] B-02 — GET /talks: фильтр по спикеру через query-параметр `speaker`
 - [ ] B-03 — GET /talks: сортировка по времени слота (`sort=slot`)
 - [ ] B-04 — GET /talks: поиск по подстроке названия (`q=`)
-- [ ] B-05 — GET /talks: пагинация `limit`/`offset`
+- [x] (agent-1) B-05 — GET /talks: пагинация `limit`/`offset`
 - [ ] B-06 — GET /talks: заголовок ответа `X-Total-Count`
 - [ ] B-07 — GET /speakers: список уникальных спикеров
 - [ ] B-08 — GET /speakers/:name/talks: доклады спикера
