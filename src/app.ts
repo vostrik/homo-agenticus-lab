@@ -8,6 +8,17 @@ export function buildApp() {
 
   app.get('/talks', async () => talks);
 
+  app.post('/talks/validate', async (request, reply) => {
+    const body = request.body as { durationMinutes?: unknown };
+    const value = body?.durationMinutes;
+    if (!Number.isInteger(value) || (value as number) < 5 || (value as number) > 120) {
+      return reply.code(400).send({
+        error: { code: 'INVALID_DURATION', message: 'durationMinutes must be between 5 and 120' },
+      });
+    }
+    return { ok: true };
+  });
+
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
     const talk = talks.find((t) => t.id === id);
