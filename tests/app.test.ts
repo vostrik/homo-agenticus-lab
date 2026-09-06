@@ -26,4 +26,38 @@ describe('schedule service', () => {
     const res = await app.inject({ method: 'GET', url: '/talks/nope' });
     expect(res.statusCode).toBe(404);
   });
+
+  it('filters talks by speaker', async () => {
+    const res = await app.inject({
+      method: 'GET',
+      url: '/talks?speaker=' + encodeURIComponent('Анна Соколова'),
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().map((t: { id: string }) => t.id)).toEqual(['t2']);
+  });
+
+  it('matches the speaker filter case-insensitively', async () => {
+    const res = await app.inject({
+      method: 'GET',
+      url: '/talks?speaker=' + encodeURIComponent('анна соколова'),
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().map((t: { id: string }) => t.id)).toEqual(['t2']);
+  });
+
+  it('returns an empty list for an unknown speaker', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?speaker=nobody' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual([]);
+  });
+
+  it('returns 400 for an empty speaker filter', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?speaker=' });
+    expect(res.statusCode).toBe(400);
+  });
+
+  it('returns 400 for a repeated speaker filter', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?speaker=a&speaker=b' });
+    expect(res.statusCode).toBe(400);
+  });
 });
