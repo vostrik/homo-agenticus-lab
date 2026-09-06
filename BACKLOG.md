@@ -18,7 +18,7 @@
 - [ ] [practice-1][round-1][task-1] — GET /talks: фильтр по треку (`track`)
 - [ ] [practice-1][round-1][task-2] — GET /talks: фильтр по спикеру (`speaker`)
 - [ ] [practice-1][round-1][task-3] — GET /talks: сортировка по слоту (`sort=slot`)
-- [ ] [practice-1][round-1][task-4] — GET /talks: поиск по названию (`q=`)
+- [x] (agent-2) [practice-1][round-1][task-4] — GET /talks: поиск по названию (`q=`)
 
 ## [practice-1][round-2]
 
