@@ -26,4 +26,29 @@ describe('schedule service', () => {
     const res = await app.inject({ method: 'GET', url: '/talks/nope' });
     expect(res.statusCode).toBe(404);
   });
+
+  it('filters talks by track', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?track=Platform' });
+    expect(res.statusCode).toBe(200);
+    const body = res.json();
+    expect(body.length).toBe(2);
+    expect(body.map((t: { id: string }) => t.id)).toEqual(['t2', 't4']);
+  });
+
+  it('matches the track case-insensitively', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?track=platform' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().length).toBe(2);
+  });
+
+  it('returns an empty list for an unknown track', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?track=Backend' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual([]);
+  });
+
+  it('returns 400 for an empty track', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?track=' });
+    expect(res.statusCode).toBe(400);
+  });
 });
