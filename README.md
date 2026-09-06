@@ -21,6 +21,7 @@ npm run typecheck  # проверка типов
 | GET   | /health     | проверка живости    |
 | GET   | /talks      | список докладов     |
 | GET   | /talks/:id  | доклад по id        |
+| GET   | /talks/:id/related | доклады того же трека |
 
 ## Как это работает
 
