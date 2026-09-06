@@ -6,7 +6,22 @@ export function buildApp() {
 
   app.get('/health', async () => ({ status: 'ok' }));
 
-  app.get('/talks', async () => talks);
+  app.get('/talks', async (request, reply) => {
+    const { sort } = request.query as { sort?: unknown };
+
+    if (sort === undefined) {
+      return talks;
+    }
+
+    if (sort !== 'slot') {
+      return reply.code(400).send({ error: "sort must be 'slot'" });
+    }
+
+    // Копия: сортировка не должна менять порядок в самом хранилище.
+    return [...talks].sort(
+      (a, b) => new Date(a.slot).getTime() - new Date(b.slot).getTime(),
+    );
+  });
 
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };

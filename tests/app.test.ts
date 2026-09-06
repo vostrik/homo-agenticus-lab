@@ -26,4 +26,28 @@ describe('schedule service', () => {
     const res = await app.inject({ method: 'GET', url: '/talks/nope' });
     expect(res.statusCode).toBe(404);
   });
+
+  it('sorts talks by slot', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?sort=slot' });
+    expect(res.statusCode).toBe(200);
+    const slots = res.json().map((t: { slot: string }) => new Date(t.slot).getTime());
+    expect(slots).toEqual([...slots].sort((a: number, b: number) => a - b));
+  });
+
+  it('keeps the storage order untouched after sorting', async () => {
+    await app.inject({ method: 'GET', url: '/talks?sort=slot' });
+    const res = await app.inject({ method: 'GET', url: '/talks' });
+    expect(res.json().map((t: { id: string }) => t.id)).toEqual([
+      't1',
+      't2',
+      't3',
+      't4',
+      't5',
+    ]);
+  });
+
+  it('returns 400 for an unknown sort field', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?sort=nope' });
+    expect(res.statusCode).toBe(400);
+  });
 });
