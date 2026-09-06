@@ -8,6 +8,14 @@ export function buildApp() {
 
   app.get('/talks', async () => talks);
 
+  app.get('/tracks', async () => {
+    const counts = new Map<string, number>();
+    for (const talk of talks) {
+      counts.set(talk.track, (counts.get(talk.track) ?? 0) + 1);
+    }
+    return [...counts].map(([track, count]) => ({ track, count }));
+  });
+
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
     const talk = talks.find((t) => t.id === id);
