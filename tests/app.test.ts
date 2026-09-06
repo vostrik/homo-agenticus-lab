@@ -22,6 +22,11 @@ describe('schedule service', () => {
     expect(res.json().id).toBe('t1');
   });
 
+  it('speakers', async () => {
+    const res = await app.inject({ method: 'GET', url: '/speakers' });
+    expect(res.json().length).toBe(5);
+  });
+
   it('returns 404 for unknown talk', async () => {
     const res = await app.inject({ method: 'GET', url: '/talks/nope' });
     expect(res.statusCode).toBe(404);

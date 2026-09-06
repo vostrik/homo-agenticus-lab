@@ -8,6 +8,10 @@ export function buildApp() {
 
   app.get('/talks', async () => talks);
 
+  app.get('/speakers', async () => {
+    return [...new Set(talks.map((t) => t.speaker))];
+  });
+
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
     const talk = talks.find((t) => t.id === id);
