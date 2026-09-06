@@ -6,7 +6,13 @@ export function buildApp() {
 
   app.get('/health', async () => ({ status: 'ok' }));
 
-  app.get('/talks', async () => talks);
+  app.get('/talks', async (request) => {
+    const { sort } = request.query as { sort?: string };
+    if (sort === 'slot') {
+      return [...talks].sort((a, b) => a.slot.localeCompare(b.slot));
+    }
+    return talks;
+  });
 
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
