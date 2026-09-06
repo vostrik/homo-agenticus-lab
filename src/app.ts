@@ -8,6 +8,11 @@ export function buildApp() {
 
   app.get('/talks', async () => talks);
 
+  app.get('/speakers', async () => {
+    const unique = [...new Set(talks.map((t) => t.speaker))];
+    return unique.sort((a, b) => a.localeCompare(b, 'ru'));
+  });
+
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
     const talk = talks.find((t) => t.id === id);

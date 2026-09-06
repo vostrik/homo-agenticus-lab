@@ -26,4 +26,14 @@ describe('schedule service', () => {
     const res = await app.inject({ method: 'GET', url: '/talks/nope' });
     expect(res.statusCode).toBe(404);
   });
+
+  it('returns unique speakers sorted by name', async () => {
+    const res = await app.inject({ method: 'GET', url: '/speakers' });
+    expect(res.statusCode).toBe(200);
+
+    const speakers = res.json() as string[];
+    expect(speakers).toEqual([...new Set(speakers)]);
+    expect(speakers).toEqual([...speakers].sort((a, b) => a.localeCompare(b, 'ru')));
+    expect(speakers).toContain('Павел Востриков');
+  });
 });
