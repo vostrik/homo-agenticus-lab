@@ -39,7 +39,7 @@
 - [ ] [practice-1][round-4][task-1] — POST /talks: создание с валидацией
 - [ ] [practice-1][round-4][task-2] — PUT /talks/:id: обновление доклада
 - [ ] [practice-1][round-4][task-3] — DELETE /talks/:id: удаление доклада
-- [ ] [practice-1][round-4][task-4] — GET /schedule.csv: экспорт в CSV
+- [x] (agent-2) [practice-1][round-4][task-4] — GET /schedule.csv: экспорт в CSV
 
 ## [practice-2][round-1] — поток во время второй практики
 
