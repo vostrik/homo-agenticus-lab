@@ -21,6 +21,26 @@ npm run typecheck  # проверка типов
 | GET   | /health     | проверка живости    |
 | GET   | /talks      | список докладов     |
 | GET   | /talks/:id  | доклад по id        |
+| POST  | /talks      | создать доклад      |
+
+### POST /talks
+
+Тело запроса — JSON, все поля обязательны.
+
+| Поле | Тип | Пример |
+|------|-----|--------|
+| `title` | строка | `"Новый доклад"` |
+| `speaker` | строка | `"Иван Петров"` |
+| `track` | строка | `"AI Engineering"` |
+| `slot` | строка, ISO 8601 | `"2026-10-23T15:00:00+03:00"` |
+| `durationMinutes` | целое больше нуля | `45` |
+
+```bash
+curl -X POST http://localhost:3000/talks -H 'Content-Type: application/json' \
+  -d '{"title":"Новый доклад","speaker":"Иван Петров","track":"AI Engineering","slot":"2026-10-23T15:00:00+03:00","durationMinutes":45}'
+```
+
+Ответ — 201 и созданный доклад. Нарушение любого условия — 400 и `{"error":"..."}`.
 
 ## Как это работает
 
