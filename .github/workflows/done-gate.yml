@@ -1,0 +1,24 @@
+name: done-gate
+
+# Гейт готовности. Выполняет проверки, включённые командой
+# в specs/definition-of-done.md. Пока критерия нет — молча пропускает.
+
+on:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: git fetch origin ${{ github.base_ref }}
+      - run: node scripts/check-done.mjs
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
