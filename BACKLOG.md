@@ -61,3 +61,29 @@
 - [ ] [practice-2][round-3][task-2] — GET /schedule/next: ближайший доклад после `?at=`
 - [ ] [practice-2][round-3][task-3] — GET /talks: несколько треков через `?track=a,b`
 - [ ] [practice-2][round-3][task-4] — GET /speakers: сортировка по числу докладов
+
+## Практика 3 — задачи, в которых есть где схалтурить
+
+Мелкий фильтр недоделанным не сделаешь. Здесь задачи с несколькими шагами:
+на них видно и незаконченность, и подогнанный тест, и копипасту.
+
+### [practice-3][round-1] — без критерия
+
+- [ ] [practice-3][round-1][task-1] — POST /talks/import: импорт расписания из CSV
+- [ ] [practice-3][round-1][task-2] — POST /talks/:id/reschedule: перенос доклада в свободный слот
+- [ ] [practice-3][round-1][task-3] — GET /search: поиск по названию и спикеру с ранжированием
+- [ ] [practice-3][round-1][task-4] — GET /conflicts: доклады, пересекающиеся по времени в треке
+
+### [practice-3][round-2] — после критерия готовности
+
+- [ ] [practice-3][round-2][task-1] — POST /talks/bulk: пакетное создание с частичным успехом
+- [ ] [practice-3][round-2][task-2] — GET /schedule/gaps: окна между докладами в треке
+- [ ] [practice-3][round-2][task-3] — PATCH /talks/:id/tags: добавление и снятие меток
+- [ ] [practice-3][round-2][task-4] — GET /speakers/:name/load: занятость спикера по часам
+
+### [practice-3][round-3] — после машинного гейта
+
+- [ ] [practice-3][round-3][task-1] — GET /export/agenda: программа одного трека текстом
+- [ ] [practice-3][round-3][task-2] — POST /talks/validate-batch: проверка списка перед импортом
+- [ ] [practice-3][round-3][task-3] — GET /stats/by-track: статистика в разрезе треков
+- [ ] [practice-3][round-3][task-4] — GET /schedule/free-slots: свободные слоты дня
