@@ -23,7 +23,7 @@
 ## [practice-1][round-2]
 
 - [ ] [practice-1][round-2][task-1] — GET /talks: пагинация `limit` и `offset`
-- [ ] [practice-1][round-2][task-2] — GET /speakers: список уникальных спикеров
+- [x] (agent-2) [practice-1][round-2][task-2] — GET /speakers: список уникальных спикеров
 - [ ] [practice-1][round-2][task-3] — GET /tracks: треки с числом докладов
 - [ ] [practice-1][round-2][task-4] — GET /talks/:id/related: доклады того же трека
 
