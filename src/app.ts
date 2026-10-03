@@ -6,7 +6,14 @@ export function buildApp() {
 
   app.get('/health', async () => ({ status: 'ok' }));
 
-  app.get('/talks', async () => talks);
+  app.get('/talks', async (request) => {
+    const { q } = request.query as { q?: string };
+    if (q) {
+      const needle = q.toLowerCase();
+      return talks.filter((t) => t.title.toLowerCase().includes(needle));
+    }
+    return talks;
+  });
 
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
