@@ -7,11 +7,6 @@ export interface Talk {
   durationMinutes: number;
 }
 
-/** Момент окончания доклада, мс от эпохи. */
-export function endOf(talk: Talk): number {
-  return Date.parse(talk.slot) + talk.durationMinutes * 60_000;
-}
-
 export const talks: Talk[] = [
   {
     id: 't1',
