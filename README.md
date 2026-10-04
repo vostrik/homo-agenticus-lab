@@ -21,6 +21,15 @@ npm run typecheck  # проверка типов
 | GET   | /health     | проверка живости    |
 | GET   | /talks      | список докладов     |
 | GET   | /talks/:id  | доклад по id        |
+| GET   | /stats      | число докладов и минут |
+
+### GET /stats
+
+| Параметр | Тип | По умолчанию | Пример |
+|----------|-----|--------------|--------|
+| `track` | строка | все треки | `Platform` |
+
+`curl 'http://localhost:3000/stats?track=Platform'`
 
 ## Как это работает
 
