@@ -55,7 +55,7 @@
 
 ### [practice-2][round-2] — те же задачи после правки формата
 
-- [ ] [practice-2][round-2][task-A] — GET /talks: сортировка по названию
+- [x] (agent-2) [practice-2][round-2][task-A] — GET /talks: сортировка по названию
 - [ ] [practice-2][round-2][task-B] — проверка длительности доклада: целое от 5 до 120 минут
 
 ### [practice-2][round-3] — проверка на новом
