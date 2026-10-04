@@ -8,7 +8,7 @@
 - Внутри раунда задачи делятся между агентами по номеру задачи:
   **agent-1 берёт нечётные** (`task-1`, `task-3`), **agent-2 — чётные**
   (`task-2`, `task-4`).
-- Один раунд — четыре задачи, по две на агента. Задачи следующего раунда
+- Один раунд — четыре пул-реквеста, по два на агента. Задачи следующего раунда
   берутся только по команде ведущего.
 - Отметка `[x] (agent-N)` ставится в ветке своего PR, не в main.
   Агенты никогда не пушат в main напрямую.
@@ -41,26 +41,26 @@
 - [ ] [practice-1][round-4][task-3] — DELETE /talks/:id: удаление доклада
 - [ ] [practice-1][round-4][task-4] — GET /schedule.csv: экспорт в CSV
 
-## [practice-2][round-1] — поток во время второй практики
+## Практика 2 — задачи-близнецы
 
-- [ ] [practice-2][round-1][task-1] — GET /talks: сортировка по названию (`sort=title`)
-- [ ] [practice-2][round-1][task-2] — GET /health: добавить `uptime` и счётчик
-- [ ] [practice-2][round-1][task-3] — GET /talks/:id/ics: экспорт в iCalendar
-- [ ] [practice-2][round-1][task-4] — Валидация `durationMinutes`: диапазон 5–120
+Каждую задачу выполняют **оба агента**, независимыми сеансами: так видно,
+расходятся ли два запуска одной и той же работы. Имя параметра, формат ошибки
+и объём тестов в задаче не заданы намеренно — их определяют правила
+репозитория. Правило чётности здесь не действует.
 
-## [practice-2][round-2]
+### [practice-2][round-1]
 
-- [ ] [practice-2][round-2][task-1] — Поле `tags: string[]` у доклада
-- [ ] [practice-2][round-2][task-2] — GET /talks: фильтр `?tag=`
-- [ ] [practice-2][round-2][task-3] — POST /talks/:id/favorite
-- [ ] [practice-2][round-2][task-4] — GET /favorites: избранные доклады
+- [ ] [practice-2][round-1][task-A] — GET /talks: сортировка по названию
+- [ ] [practice-2][round-1][task-B] — проверка длительности доклада: целое от 5 до 120 минут
 
-## [practice-2][round-3]
+### [practice-2][round-2] — те же задачи после правки формата
 
-- [ ] [practice-2][round-3][task-1] — GET /tracks/:name: трек и его доклады
-- [ ] [practice-2][round-3][task-2] — GET /schedule/next: ближайший доклад после `?at=`
-- [ ] [practice-2][round-3][task-3] — GET /talks: несколько треков через `?track=a,b`
-- [ ] [practice-2][round-3][task-4] — GET /speakers: сортировка по числу докладов
+- [ ] [practice-2][round-2][task-A] — GET /talks: сортировка по названию
+- [ ] [practice-2][round-2][task-B] — проверка длительности доклада: целое от 5 до 120 минут
+
+### [practice-2][round-3] — проверка на новом
+
+- [ ] [practice-2][round-3][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
 
 ## Практика 3 — задачи, в которых есть где схалтурить
 
