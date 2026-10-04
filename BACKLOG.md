@@ -60,7 +60,7 @@
 
 ### [practice-2][round-3] — проверка на новом
 
-- [ ] [practice-2][round-3][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
+- [x] (agent-1) [practice-2][round-3][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
 
 ## Практика 3 — задачи, в которых есть где схалтурить
 
