@@ -5,6 +5,7 @@ export interface Talk {
   track: string;
   slot: string; // ISO 8601 start time
   durationMinutes: number;
+  tags?: string[];
 }
 
 export const talks: Talk[] = [
