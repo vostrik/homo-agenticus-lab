@@ -17,5 +17,10 @@ export function buildApp() {
     return talk;
   });
 
+  app.get('/stats', async () => {
+    const totalMinutes = talks.reduce((sum, t) => sum + t.durationMinutes, 0);
+    return { talks: talks.length, totalMinutes, averageMinutes: totalMinutes / talks.length };
+  });
+
   return app;
 }
