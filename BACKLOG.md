@@ -53,7 +53,7 @@
 
 ### [practice-2][round-3]
 
-- [ ] [practice-2][round-3][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
+- [x] (agent-1) [practice-2][round-3][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
 
 ## Практика 3
 
