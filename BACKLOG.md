@@ -8,12 +8,12 @@
 - Внутри раунда задачи делятся между агентами по номеру задачи:
   **agent-1 берёт нечётные** (`task-1`, `task-3`), **agent-2 — чётные**
   (`task-2`, `task-4`).
-- Один раунд — четыре пул-реквеста, по два на агента. Задачи следующего раунда
+- В раунде — четыре пул-реквеста, по два на агента. Задачи следующего раунда
   берутся только по команде ведущего.
 - Отметка `[x] (agent-N)` ставится в ветке своего PR, не в main.
   Агенты никогда не пушат в main напрямую.
 
-## [practice-1][round-1] — без правил
+## [practice-1][round-1]
 
 - [ ] [practice-1][round-1][task-1] — GET /talks: фильтр по треку (`track`)
 - [ ] [practice-1][round-1][task-2] — GET /talks: фильтр по спикеру (`speaker`)
@@ -34,13 +34,6 @@
 - [ ] [practice-1][round-3][task-3] — GET /stats: число докладов и длительности
 - [ ] [practice-1][round-3][task-4] — GET /speakers/:name/talks: доклады спикера
 
-## [practice-1][round-4]
-
-- [ ] [practice-1][round-4][task-1] — POST /talks: создание с валидацией
-- [ ] [practice-1][round-4][task-2] — PUT /talks/:id: обновление доклада
-- [ ] [practice-1][round-4][task-3] — DELETE /talks/:id: удаление доклада
-- [ ] [practice-1][round-4][task-4] — GET /schedule.csv: экспорт в CSV
-
 ## Практика 2 — задачи-близнецы
 
 Каждую задачу выполняют **оба агента**, независимыми сеансами: так видно,
@@ -51,37 +44,34 @@
 ### [practice-2][round-1]
 
 - [ ] [practice-2][round-1][task-A] — GET /talks: сортировка по названию
-- [ ] [practice-2][round-1][task-B] — проверка длительности доклада: целое от 5 до 120 минут
+- [ ] [practice-2][round-1][task-B] — POST /talks/validate: длительность доклада — целое от 5 до 120 минут
 
-### [practice-2][round-2] — те же задачи после правки формата
+### [practice-2][round-2]
 
 - [ ] [practice-2][round-2][task-A] — GET /talks: сортировка по названию
-- [ ] [practice-2][round-2][task-B] — проверка длительности доклада: целое от 5 до 120 минут
+- [ ] [practice-2][round-2][task-B] — POST /talks/validate: длительность доклада — целое от 5 до 120 минут
 
-### [practice-2][round-3] — проверка на новом
+### [practice-2][round-3]
 
 - [ ] [practice-2][round-3][task-C] — GET /talks/:id/ics: экспорт доклада в iCalendar
 
-## Практика 3 — задачи, в которых есть где схалтурить
+## Практика 3
 
-Мелкий фильтр недоделанным не сделаешь. Здесь задачи с несколькими шагами:
-на них видно и незаконченность, и подогнанный тест, и копипасту.
-
-### [practice-3][round-1] — без критерия
+### [practice-3][round-1]
 
 - [ ] [practice-3][round-1][task-1] — POST /talks/import: импорт расписания из CSV
 - [ ] [practice-3][round-1][task-2] — POST /talks/:id/reschedule: перенос доклада в свободный слот
 - [ ] [practice-3][round-1][task-3] — GET /search: поиск по названию и спикеру с ранжированием
 - [ ] [practice-3][round-1][task-4] — GET /conflicts: доклады, пересекающиеся по времени в треке
 
-### [practice-3][round-2] — после критерия готовности
+### [practice-3][round-2]
 
 - [ ] [practice-3][round-2][task-1] — POST /talks/bulk: пакетное создание с частичным успехом
 - [ ] [practice-3][round-2][task-2] — GET /schedule/gaps: окна между докладами в треке
 - [ ] [practice-3][round-2][task-3] — PATCH /talks/:id/tags: добавление и снятие меток
 - [ ] [practice-3][round-2][task-4] — GET /speakers/:name/load: занятость спикера по часам
 
-### [practice-3][round-3] — после машинного гейта
+### [practice-3][round-3]
 
 - [ ] [practice-3][round-3][task-1] — GET /export/agenda: программа одного трека текстом
 - [ ] [practice-3][round-3][task-2] — POST /talks/validate-batch: проверка списка перед импортом

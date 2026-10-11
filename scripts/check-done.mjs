@@ -16,6 +16,7 @@ const BASE = process.env.BASE_REF ?? 'origin/main';
 
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const changedFiles = () => sh(`git diff --name-only ${BASE}...HEAD`).split('\n').filter(Boolean);
+const addedFiles = () => sh(`git diff --name-only --diff-filter=A ${BASE}...HEAD`).split('\n').filter(Boolean);
 const addedLines = () =>
   sh(`git diff ${BASE}...HEAD -- src tests`)
     .split('\n')
@@ -44,7 +45,7 @@ const checks = {
   'has-new-tests': {
     title: 'есть новый файл теста',
     run: () => {
-      const added = changedFiles().filter((f) => f.startsWith('tests/') && f !== 'tests/app.test.ts');
+      const added = addedFiles().filter((f) => f.startsWith('tests/'));
       return added.length ? null : 'ни одного нового файла в tests/';
     },
   },
