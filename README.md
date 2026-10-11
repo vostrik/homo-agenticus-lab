@@ -20,6 +20,15 @@ npm run typecheck  # проверка типов
 | GET   | /health     | проверка живости    |
 | GET   | /talks      | список докладов     |
 | GET   | /talks/:id  | доклад по id        |
+| GET   | /speakers/:name/talks | доклады спикера |
+
+### GET /speakers/:name/talks
+
+| Параметр | Тип | По умолчанию | Пример |
+|----------|-----|--------------|--------|
+| `name` (в пути) | строка, точное имя | — | `Анна Соколова` |
+
+`curl 'http://localhost:3000/speakers/%D0%90%D0%BD%D0%BD%D0%B0%20%D0%A1%D0%BE%D0%BA%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0/talks'`
 
 ## Как это работает
 
