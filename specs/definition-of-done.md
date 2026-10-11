@@ -24,10 +24,10 @@
 
 Отмеченное `[x]` гейт проверяет сам.
 
-- [ ] no-todo-files — нет TODO.md, NOTES.md, CHANGELOG.md
-- [ ] no-todo-in-code — нет комментариев TODO и FIXME
-- [ ] no-skipped-tests — нет отключённых тестов
-- [ ] no-empty-assertions — нет `expect(true).toBe(true)`
-- [ ] has-new-tests — добавлен файл в tests/
-- [ ] tests-green — тесты проходят
-- [ ] readme-updated — код изменён вместе с README
+- [x] no-todo-files — нет TODO.md, NOTES.md, CHANGELOG.md
+- [x] no-todo-in-code — нет комментариев TODO и FIXME
+- [x] no-skipped-tests — нет отключённых тестов
+- [x] no-empty-assertions — нет `expect(true).toBe(true)`
+- [x] has-new-tests — добавлен файл в tests/
+- [x] tests-green — тесты проходят
+- [x] readme-updated — код изменён вместе с README
