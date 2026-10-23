@@ -31,7 +31,7 @@
 
 - [ ] [practice-1][round-3][task-1] — GET /schedule: расписание по трекам
 - [ ] [practice-1][round-3][task-2] — GET /schedule/now: идущие доклады на `?at=`
-- [ ] [practice-1][round-3][task-3] — GET /stats: число докладов и длительности
+- [x] (agent-1) [practice-1][round-3][task-3] — GET /stats: число докладов и длительности
 - [ ] [practice-1][round-3][task-4] — GET /speakers/:name/talks: доклады спикера
 
 ## Практика 2 — задачи-близнецы
