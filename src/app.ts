@@ -17,5 +17,13 @@ export function buildApp() {
     return talk;
   });
 
+  app.get('/schedule', async () => {
+    const byTrack: Record<string, typeof talks> = {};
+    for (const t of [...talks].sort((a, b) => a.slot.localeCompare(b.slot))) {
+      (byTrack[t.track] ??= []).push(t);
+    }
+    return byTrack;
+  });
+
   return app;
 }
