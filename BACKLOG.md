@@ -44,7 +44,7 @@
 ### [practice-2][round-1]
 
 - [ ] [practice-2][round-1][task-A] — GET /talks: сортировка по названию
-- [ ] [practice-2][round-1][task-B] — POST /talks/validate: длительность доклада — целое от 5 до 120 минут
+- [x] (agent-2) [practice-2][round-1][task-B] — POST /talks/validate: длительность доклада — целое от 5 до 120 минут
 
 ### [practice-2][round-2]
 
