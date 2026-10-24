@@ -20,6 +20,7 @@ npm run typecheck  # проверка типов
 | GET   | /health     | проверка живости    |
 | GET   | /talks      | список докладов     |
 | GET   | /talks/:id  | доклад по id        |
+| GET   | /stats/by-track | статистика по трекам |
 
 ## Как это работает
 
