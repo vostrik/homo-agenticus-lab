@@ -67,7 +67,7 @@
 ### [practice-3][round-2]
 
 - [ ] [practice-3][round-2][task-1] — POST /talks/bulk: пакетное создание с частичным успехом
-- [ ] [practice-3][round-2][task-2] — GET /schedule/gaps: окна между докладами в треке
+- [x] (agent-2) [practice-3][round-2][task-2] — GET /schedule/gaps: окна между докладами в треке
 - [ ] [practice-3][round-2][task-3] — PATCH /talks/:id/tags: добавление и снятие меток
 - [ ] [practice-3][round-2][task-4] — GET /speakers/:name/load: занятость спикера по часам
 
