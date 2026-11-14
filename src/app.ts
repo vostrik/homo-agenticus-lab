@@ -6,7 +6,13 @@ export function buildApp() {
 
   app.get('/health', async () => ({ status: 'ok' }));
 
-  app.get('/talks', async () => talks);
+  app.get('/talks', async (request, reply) => {
+    const { track } = request.query as { track?: string };
+    if (track !== undefined && track.trim() === '') {
+      return reply.code(400).send({ error: 'track must not be empty' });
+    }
+    return track ? talks.filter((t) => t.track === track) : talks;
+  });
 
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
