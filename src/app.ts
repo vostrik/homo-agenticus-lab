@@ -17,5 +17,9 @@ export function buildApp() {
     return talk;
   });
 
+  app.get('/speakers', async () =>
+    [...new Set(talks.map((t) => t.speaker))].sort((a, b) => a.localeCompare(b, 'ru')),
+  );
+
   return app;
 }
