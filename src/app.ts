@@ -17,5 +17,11 @@ export function buildApp() {
     return talk;
   });
 
+  app.get('/tracks', async () => {
+    const counts = new Map<string, number>();
+    for (const t of talks) counts.set(t.track, (counts.get(t.track) ?? 0) + 1);
+    return [...counts].map(([track, talksCount]) => ({ track, talks: talksCount }));
+  });
+
   return app;
 }
