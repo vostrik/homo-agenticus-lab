@@ -17,5 +17,17 @@ export function buildApp() {
     return talk;
   });
 
+  app.get('/schedule/now', async (request, reply) => {
+    const { at } = request.query as { at?: string };
+    const moment = at === undefined ? Date.now() : Date.parse(at);
+    if (Number.isNaN(moment)) {
+      return reply.code(400).send({ error: 'at must be an ISO 8601 date-time' });
+    }
+    return talks.filter((t) => {
+      const start = Date.parse(t.slot);
+      return start <= moment && moment < start + t.durationMinutes * 60_000;
+    });
+  });
+
   return app;
 }
