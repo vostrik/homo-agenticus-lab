@@ -9,7 +9,7 @@
 // Команда правит только specs/. Список доступных проверок — ниже.
 
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const SPEC = 'specs/definition-of-done.md';
 const BASE = process.env.BASE_REF ?? 'origin/main';
@@ -17,11 +17,26 @@ const BASE = process.env.BASE_REF ?? 'origin/main';
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const changedFiles = () => sh(`git diff --name-only ${BASE}...HEAD`).split('\n').filter(Boolean);
 const addedFiles = () => sh(`git diff --name-only --diff-filter=A ${BASE}...HEAD`).split('\n').filter(Boolean);
-const addedLines = () =>
-  sh(`git diff ${BASE}...HEAD -- src tests`)
+const addedLines = (paths = 'src tests') =>
+  sh(`git diff ${BASE}...HEAD -- ${paths}`)
     .split('\n')
     .filter((l) => l.startsWith('+') && !l.startsWith('+++'))
     .map((l) => l.slice(1));
+
+// События аналитики из брифов владельца продукта: имена в обратных кавычках
+// в строках, где упомянуто «событие».
+const briefEvents = () => {
+  const dir = 'specs/product';
+  if (!existsSync(dir)) return [];
+  const names = new Set();
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'TEMPLATE.md')) {
+    for (const line of readFileSync(`${dir}/${f}`, 'utf8').split('\n')) {
+      if (!/событи/i.test(line)) continue;
+      for (const m of line.matchAll(/`([a-z][a-z0-9_]*)`/g)) names.add(m[1]);
+    }
+  }
+  return [...names];
+};
 
 const checks = {
   'no-todo-files': {
@@ -70,6 +85,18 @@ const checks = {
     run: () => {
       const bad = addedLines().filter((l) => /\b(it|describe|test)\.(skip|todo)\b/.test(l));
       return bad.length ? `отключён тест: ${bad[0].trim()}` : null;
+    },
+  },
+  'brief-event-tested': {
+    title: 'событие из брифа покрыто тестом',
+    run: () => {
+      const names = briefEvents();
+      if (names.length === 0) return null;
+      const src = addedLines('src');
+      const tests = addedLines('tests');
+      const used = names.filter((n) => src.some((l) => l.includes(`'${n}'`) || l.includes(`"${n}"`)));
+      const untested = used.filter((n) => !tests.some((l) => l.includes(n)));
+      return untested.length ? `событие без теста: ${untested.join(', ')}` : null;
     },
   },
   'readme-updated': {
