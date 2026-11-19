@@ -77,3 +77,22 @@
 - [ ] [practice-3][round-3][task-2] — POST /talks/validate-batch: проверка списка перед импортом
 - [ ] [practice-3][round-3][task-3] — GET /stats/by-track: статистика в разрезе треков
 - [ ] [practice-3][round-3][task-4] — GET /schedule/free-slots: свободные слоты дня
+
+## Практика 4 — бриф владельца продукта
+
+Задачу выполняют **оба агента**, как в практике 2: видно, одинаково ли они
+понимают, чего хочет бизнес.
+
+### [practice-4][round-1]
+
+- [ ] [practice-4][round-1][task-A] — POST /talks/:id/reschedule: организаторам должно быть удобнее переносить доклады
+
+### [practice-4][round-2]
+
+- [ ] [practice-4][round-2][task-A] — POST /talks/:id/reschedule: перенос доклада по брифу в `specs/product/`
+
+## Практика 5 — фидбек бизнеса и правила
+
+### [practice-5][round-2]
+
+- [ ] [practice-5][round-2][task-A] — POST /talks/:id/reschedule: ответ на занятый слот — по решению владельца продукта и правилам `skills/`
