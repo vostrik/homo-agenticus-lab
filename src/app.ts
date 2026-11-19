@@ -38,8 +38,20 @@ export function buildApp() {
         Date.parse(t.slot) < end,
     );
     if (clash) {
-      track('schedule_conflict', { talkId: id, slot, clashWith: clash.id, outcome: 'blocked' });
-      return reply.code(409).send({ error: `slot is taken by ${clash.id}` });
+      const step = 30 * 60_000;
+      const busy = (s: number) =>
+        talks.some(
+          (t) =>
+            t.id !== id &&
+            t.track === talk.track &&
+            s < Date.parse(t.slot) + t.durationMinutes * 60_000 &&
+            Date.parse(t.slot) < s + talk.durationMinutes * 60_000,
+        );
+      let next = start + step;
+      while (busy(next)) next += step;
+      const nextFreeSlot = new Date(next).toISOString();
+      track('schedule_conflict', { talkId: id, slot, clashWith: clash.id, outcome: 'blocked', nextFreeSlot });
+      return reply.code(409).send({ error: `slot is taken by ${clash.id}`, nextFreeSlot });
     }
     talk.slot = slot;
     return talk;
