@@ -73,7 +73,7 @@
 
 ### [practice-3][round-3]
 
-- [ ] [practice-3][round-3][task-1] — GET /export/agenda: программа одного трека текстом
+- [x] (agent-1) [practice-3][round-3][task-1] — GET /export/agenda: программа одного трека текстом
 - [ ] [practice-3][round-3][task-2] — POST /talks/validate-batch: проверка списка перед импортом
 - [ ] [practice-3][round-3][task-3] — GET /stats/by-track: статистика в разрезе треков
 - [ ] [practice-3][round-3][task-4] — GET /schedule/free-slots: свободные слоты дня
