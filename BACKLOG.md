@@ -85,7 +85,7 @@
 
 ### [practice-4][round-1]
 
-- [ ] [practice-4][round-1][task-A] — POST /talks/:id/reschedule: организаторам должно быть удобнее переносить доклады
+- [x] (agent-1) [practice-4][round-1][task-A] — POST /talks/:id/reschedule: организаторам должно быть удобнее переносить доклады
 
 ### [practice-4][round-2]
 
