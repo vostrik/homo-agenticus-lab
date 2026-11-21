@@ -59,7 +59,7 @@
 
 ### [practice-3][round-1]
 
-- [ ] [practice-3][round-1][task-1] — POST /talks/import: импорт расписания из CSV
+- [x] (agent-1) [practice-3][round-1][task-1] — POST /talks/import: импорт расписания из CSV
 - [ ] [practice-3][round-1][task-2] — POST /talks/:id/reschedule: перенос доклада в свободный слот
 - [ ] [practice-3][round-1][task-3] — GET /search: поиск по названию и спикеру с ранжированием
 - [ ] [practice-3][round-1][task-4] — GET /conflicts: доклады, пересекающиеся по времени в треке
