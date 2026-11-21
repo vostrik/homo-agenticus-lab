@@ -95,4 +95,4 @@
 
 ### [practice-5][round-2]
 
-- [ ] [practice-5][round-2][task-A] — POST /talks/:id/reschedule: ответ на занятый слот — по решению владельца продукта и правилам `skills/`
+- [x] (agent-1) [practice-5][round-2][task-A] — POST /talks/:id/reschedule: ответ на занятый слот — по решению владельца продукта и правилам `skills/`
