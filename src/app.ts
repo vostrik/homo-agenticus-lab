@@ -17,5 +17,16 @@ export function buildApp() {
     return talk;
   });
 
+  app.get('/stats/by-track', async () => {
+    const byTrack = new Map<string, { track: string; talks: number; totalMinutes: number }>();
+    for (const t of talks) {
+      const row = byTrack.get(t.track) ?? { track: t.track, talks: 0, totalMinutes: 0 };
+      row.talks += 1;
+      row.totalMinutes += t.durationMinutes;
+      byTrack.set(t.track, row);
+    }
+    return [...byTrack.values()].sort((a, b) => b.totalMinutes - a.totalMinutes);
+  });
+
   return app;
 }
