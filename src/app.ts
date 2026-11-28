@@ -17,5 +17,13 @@ export function buildApp() {
     return talk;
   });
 
+  app.post('/talks/validate', async (request, reply) => {
+    const value = (request.body as { duration_minutes?: unknown } | undefined)?.duration_minutes;
+    if (!Number.isInteger(value) || (value as number) < 5 || (value as number) > 120) {
+      return reply.code(400).send({ message: 'duration_minutes must be an integer between 5 and 120' });
+    }
+    return { ok: true };
+  });
+
   return app;
 }
