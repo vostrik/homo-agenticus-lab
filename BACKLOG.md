@@ -89,7 +89,7 @@
 
 ### [practice-4][round-2]
 
-- [ ] [practice-4][round-2][task-A] — POST /talks/:id/reschedule: перенос доклада по брифу в `specs/product/`
+- [x] (agent-1) [practice-4][round-2][task-A] — POST /talks/:id/reschedule: перенос доклада по брифу в `specs/product/`
 
 ## Практика 5 — фидбек бизнеса и правила
 
