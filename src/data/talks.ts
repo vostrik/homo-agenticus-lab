@@ -49,3 +49,6 @@ export const talks: Talk[] = [
     durationMinutes: 60,
   },
 ];
+
+/** Конец доклада в миллисекундах. */
+export const endOf = (talk: Talk) => Date.parse(talk.slot) + talk.durationMinutes * 60_000;
