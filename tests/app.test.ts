@@ -26,4 +26,9 @@ describe('schedule service', () => {
     const res = await app.inject({ method: 'GET', url: '/talks/nope' });
     expect(res.statusCode).toBe(404);
   });
+
+  it('paginates talks', async () => {
+    const res = await app.inject({ method: 'GET', url: '/talks?limit=2&offset=1' });
+    expect(res.json().map((t: { id: string }) => t.id)).toEqual(['t2', 't3']);
+  });
 });
