@@ -6,7 +6,15 @@ export function buildApp() {
 
   app.get('/health', async () => ({ status: 'ok' }));
 
-  app.get('/talks', async () => talks);
+  app.get('/talks', async (request, reply) => {
+    const { sortBy } = request.query as { sortBy?: string };
+    if (sortBy !== undefined && sortBy !== 'title') {
+      return reply.code(400).send({ error: { code: 'BAD_SORT', message: 'sortBy supports title only' } });
+    }
+    return sortBy === 'title'
+      ? [...talks].sort((a, b) => a.title.localeCompare(b.title, 'ru'))
+      : talks;
+  });
 
   app.get('/talks/:id', async (request, reply) => {
     const { id } = request.params as { id: string };
